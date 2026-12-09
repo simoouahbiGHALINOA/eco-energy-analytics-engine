@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline example of interval meter demand, load factor, and emissions analytics.">
+  <title>Energy Analytics Engine | Meter Interval Explorer</title>
+  <style>
+    :root { color-scheme: light; --ink: #17352b; --muted: #587168; --green: #18764d; --mint: #e8f4ec; --line: #d7e4dc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f8f5; color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+    header { padding: 3rem max(1.25rem, calc((100% - 1040px) / 2)); background: #143b2d; color: #fff; }
+    header p { max-width: 720px; margin-bottom: 0; color: #d2e8d9; }
+    main { max-width: 1040px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+    h2 { margin-top: 2rem; }
+    .eyebrow { color: #b7e5c4; font-size: .85rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .85rem; margin: 1rem 0 2rem; }
+    .card, .panel { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 1rem 1.15rem; }
+    .card span { display: block; color: var(--muted); font-size: .88rem; }
+    .card strong { display: block; margin-top: .2rem; font-size: 1.6rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: .8rem; border-bottom: 1px solid var(--line); text-align: left; }
+    th { color: var(--muted); font-size: .85rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .note { border-left: 4px solid var(--green); background: var(--mint); padding: .85rem 1rem; }
+    code { color: #145a3b; }
+    a { color: #12663f; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Synthetic campus-meter data · Runs in your browser</div>
+    <h1>Energy Analytics Engine</h1>
+    <p>Explore how 15-minute electricity intervals become site-meter energy, demand, load-factor, and carbon-intensity metrics. This static page uses no live utility data or external services.</p>
+  </header>
+  <main>
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Campus east · 15 January 2026</h2>
+      <p>Two consecutive 15-minute intervals, each using an illustrative grid intensity of 0.25 kg CO2e/kWh.</p>
+      <div class="cards" id="metrics" aria-live="polite"></div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Synthetic interval readings and calculated interval demand</caption>
+          <thead><tr><th>Interval start (UTC)</th><th>Duration</th><th>Energy</th><th>Intensity</th><th>Average demand</th></tr></thead>
+          <tbody id="readings"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="meaning-heading">
+      <h2 id="meaning-heading">How to read these metrics</h2>
+      <p>Average demand is energy divided by the sum of observed interval hours. Peak demand is the highest interval-average demand; load factor is average divided by peak. This example has no missing intervals, so the two observed intervals cover 30 minutes.</p>
+      <p class="note">Carbon is an estimate: each interval's kWh is multiplied by the supplied intensity. Use an intensity source and reporting boundary appropriate to your organization before using emissions figures operationally.</p>
+      <p>Run the same synthetic case with the Go implementation using <code>go run ./cmd/demo</code>. See the <a href="architecture.md">architecture and validation details</a>.</p>
+    </section>
+    <footer><p>eco-energy-analytics-engine · Offline documentation · No dispatch or meter-control capability</p></footer>
+  </main>
+  <script>
+    const readings = [
+      { start: "09:00", minutes: 15, energyKWh: 18, carbonKgPerKWh: 0.25 },
+      { start: "09:15", minutes: 15, energyKWh: 22.5, carbonKgPerKWh: 0.25 }
+    ];
+    const totalKWh = readings.reduce((sum, item) => sum + item.energyKWh, 0);
+    const observedHours = readings.reduce((sum, item) => sum + item.minutes / 60, 0);
+    const demands = readings.map(item => item.energyKWh / (item.minutes / 60));
+    const averageKW = totalKWh / observedHours;
+    const peakKW = Math.max(...demands);
+    const emissionsKg = readings.reduce((sum, item) => sum + item.energyKWh * item.carbonKgPerKWh, 0);
+    const metrics = [
+      ["Interval energy", `${totalKWh.toFixed(1)} kWh`],
+      ["Observed average", `${averageKW.toFixed(1)} kW`],
+      ["Peak interval", `${peakKW.toFixed(1)} kW`],
+      ["Load factor", `${(averageKW / peakKW * 100).toFixed(0)}%`],
+      ["Estimated emissions", `${emissionsKg.toFixed(3)} kg CO2e`]
+    ];
+    document.getElementById("metrics").innerHTML = metrics.map(([label, value]) =>
+      `<div class="card"><span>${label}</span><strong>${value}</strong></div>`).join("");
+    document.getElementById("readings").innerHTML = readings.map((item, index) =>
+      `<tr><td>2026-01-15 ${item.start}</td><td>${item.minutes} min</td><td>${item.energyKWh.toFixed(1)} kWh</td><td>${item.carbonKgPerKWh.toFixed(2)} kg/kWh</td><td>${demands[index].toFixed(1)} kW</td></tr>`).join("");
+  </script>
+</body>
+</html>
