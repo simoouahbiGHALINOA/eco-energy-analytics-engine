@@ -1,0 +1,8 @@
+{
+  "algorithm": "aes-256-gcm",
+  "repository": "eco-energy-analytics-engine",
+  "iv": "uFvHVCai2DOP2pbY",
+  "authTag": "PSVusyMjDK4vrsQGP_btvg",
+  "ciphertext": "RpGfdZbxx3ZCG9RcTMyTOgeuy68DaJXtIGTgYB4bKgP8T6ZwLVAeyTY7238KDrpSFYVFjaVw7YW4dffKHSA3jH3Mdt9lEJZNi0E9ggvgPUj2ayn9wncbswL0UAtXOyhYlRCwdLlxF8Xd9xCddo124cA37xxqYuNODI3nl3PYSC_31qeZt1S3k240BEI4nPO3VsKUS7ZfxQMQ5k5LGrN68H68cY9j3oxBKBoq_2SSfgM5h0xlJH_q8JyrKHlgsJcbtCgrx8_GpLyJUrPh9kO9vNzMrVmtnV9f3wd4UnrDn--JRoAfvSraDRcO7b6Wl2MSlUGYZTDbGNPfhYt_gt_MPY1b9lH9XXLcLcjVGKlZzHt73teWRhcJh9KeyzvluozIzUkQSMCw69cMvP5Q82wuPMDjBl2Ai7RD5y7z8obSKz5I-soEwd3HiYzSjbKlsBtK6NGKxw3PcAlskp1MKBKUAF8ayiJVz0KpbrvJumaO5EHmZAeRuIEF_d_YL6_IqoS__HL9h-oXcZb2vB-MYyh210Twjmb1t11xXqCWW0VugHlsi8zPmQm4q_t6e67hN1Ghctsn0TAsFSfkgGFts_1WDCzoWvg5xRIERyQXyuFeKW25Em7pZuPq7TQtD-v5-m19uE-kMz3p-cfWBy7RxAI0ePhJgzTmKgRghEqi4dHYId8ySPyRjDjJb2lvcd_OgtFPnJqNOJNygUllf7M9ptCeeG75OKz4DEc2Bl1rpAEU-HujsqEvHGiJPhiSUxyqjUf_7Z5MEqHO2w",
+  "encryptedAt": "2026-12-11T06:49:26.349Z"
+}
