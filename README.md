@@ -75,13 +75,13 @@ for related projects and shared tooling.
 </div>
 
 <!-- ECO-SYS PROFILE START -->
-## ⚡️ 🔌 📊 📈 🧰 🧄 🦥 Energy Analytics Engine
+## ⚡️ Energy Analytics Engine
 
-**About:** Validated interval energy analytics for demand, load factor, and emissions estimates.
+**About 🔌:** Validated interval energy analytics for demand, load 📊 factor, and emissions estimates. | ECO-SYS
 
-🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-energy-analytics-engine/](https://simoouahbighalinoa.github.io/eco-energy-analytics-engine/)
+📈 **Website:** [https://simoouahbighalinoa.github.io/eco-energy-analytics-engine/](https://simoouahbighalinoa.github.io/eco-energy-analytics-engine/)
 
-💻 **Contribute:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🧄
 
-✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+🦥 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
 <!-- ECO-SYS PROFILE END -->
